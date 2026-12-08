@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>偽のメルカリ（確認用）</title>
+<style>ul{display:flex;flex-wrap:wrap;list-style:none;gap:12px;padding:0}li{width:150px;border:1px solid #ccc}a{display:block;color:#222;text-decoration:none}img{width:150px;height:60px;background:#ddd}</style>
+</head><body>
+<button id="next">次へ</button> <a id="full" href="/search?keyword=b">読み直すリンク</a> ページ: <b id="page">1</b> 商品の処理が動いた回数: <b id="hits">0</b>
+<ul id="list"></ul>
+<script>
+  // 2026-12-08 の検索結果の作りに合わせた偽の商品
+  const tile = (href, name, price, o = {}) => `<li data-testid="item-cell"><a href="${href}" data-testid="thumbnail-link" target="_blank">
+    <img alt="${name.replace(/"/g, '&quot;')}のサムネイル" src="data:,">
+    ${price ? `<span data-testid="item-tile-price"><span>${price[0]}</span><span>${price[1]}</span></span>` : ''}
+    ${o.noName ? '' : `<p data-testid="thumbnail-item-name">${name.replace(/</g, '&lt;')}</p>`}</a></li>`;
+  const pages = [[
+    tile('/item/m10000000001', 'ニンテンドースイッチ　ドラゴンクエストIII【中古品】', ['¥', '3,200']),
+    tile('/item/m10000000002?x=1', 'PS4 ワイヤレスコントローラー レッド', ['現在 ¥', '1,200']),
+    tile('/shops/product/2JHPrMrzxS9V8CSpDMx5sD', '=HYPERLINK("x") ゲームボーイ', ['¥', '500']),
+    tile('/item/m10000000004', '<img src=x onerror=alert(1)> カセット', ['¥', '800'], { noName: true }),
+    tile('/item/m10000000005', '価格の無い商品', null),
+  ], [tile('/item/m10000000006', 'たまごっち 本体', ['¥', '4,980'])]];
+  let page = 0;
+  const draw = () => { document.getElementById('list').innerHTML = pages[page].join(''); document.getElementById('page').textContent = page + 1; };
+  draw();
+  document.getElementById('next').onclick = () => { page = 1; history.pushState({}, '', '/search?keyword=a&page_token=v1%3A1'); draw(); };
+  for (const t of ['mousedown', 'click']) document.getElementById('list').addEventListener(t, () => { const h = document.getElementById('hits'); h.textContent = +h.textContent + 1; });
+</script></body></html>

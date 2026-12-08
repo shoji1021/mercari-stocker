@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>メルカリストック</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="band">
+    <h1>メルカリストック</h1>
+  </header>
+
+  <section class="mode" aria-label="集めるモード">
+    <button id="mode-toggle" class="mode-toggle" type="button" role="switch" aria-checked="false">
+      <span class="mode-dot" aria-hidden="true"></span>
+      <span id="mode-label" class="mode-label">集めるモード：オフ</span>
+      <span id="mode-scope" class="mode-scope"></span>
+    </button>
+    <p id="mode-hint" class="hint"></p>
+  </section>
+
+  <section id="translate" class="translate" aria-label="英訳" hidden>
+    <p id="translate-text" class="translate-text" role="status"></p>
+    <button id="translate-button" class="btn" type="button"></button>
+  </section>
+
+  <div id="tabs" class="tabs" role="tablist" aria-label="コピーする項目">
+    <button class="tab" type="button" role="tab" id="tab-itemId" data-field="itemId" aria-controls="list-area">ItemID</button>
+    <button class="tab" type="button" role="tab" id="tab-url" data-field="url" aria-controls="list-area">仕入れURL</button>
+    <button class="tab" type="button" role="tab" id="tab-price" data-field="price" aria-controls="list-area">価格</button>
+    <button class="tab" type="button" role="tab" id="tab-ja" data-field="ja" aria-controls="list-area">日本語</button>
+    <button class="tab" type="button" role="tab" id="tab-en" data-field="en" aria-controls="list-area">英語</button>
+  </div>
+
+  <section class="select-bar" aria-label="選ぶ">
+    <div class="select-buttons">
+      <button id="select-all" class="btn" type="button">全部選ぶ</button>
+      <button id="select-none" class="btn" type="button">全部外す</button>
+    </div>
+    <span id="count" class="count">0件中 0件選択</span>
+  </section>
+
+  <main id="list-area" class="list-area" role="tabpanel" aria-labelledby="tab-itemId">
+    <p id="empty" class="empty">アイコンを押してから、メルカリの一覧で商品をクリックしてください</p>
+    <ul id="list" class="list" aria-label="集めた商品"></ul>
+  </main>
+
+  <footer class="footer">
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="actions">
+      <button id="copy" class="btn-primary" type="button" disabled>選んだItemIDをコピー（0件）</button>
+      <div class="footer-sub">
+        <button id="clear" class="btn-quiet" type="button" disabled>クリア</button>
+      </div>
+    </div>
+    <div id="confirm" class="confirm" role="alertdialog" aria-labelledby="confirm-text" hidden>
+      <p id="confirm-text" class="confirm-text"></p>
+      <div class="confirm-buttons">
+        <button id="confirm-cancel" class="btn" type="button">やめる</button>
+        <button id="confirm-ok" class="btn-strong" type="button">消す</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="lib/item-utils.js"></script>
+  <script src="lib/translate-queue.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
